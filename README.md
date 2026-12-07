@@ -80,6 +80,11 @@ DirtTownMorePlayers.exe --scan dirttown.exe   check a game exe on disk without r
 
 8 is the maximum: the game's networking can't keep track of more.
 
+## Credits
+
+- **PSYCHO** made and uploaded the original Dirt Town More Players mod (v1.x). Version 2.0 is based on it: same idea, same three patch sites, same app.
+- **Use of AI:** version 2.0 was made with the help of AI (Claude, by Anthropic). AI was used to analyse the original mod and the game update, write the updated search code, and set up the build and release workflow. The result was checked against the December 2026 game build before release, and every line is here for you to read.
+
 ## License
 
-[MIT](LICENSE). Created by PSYCHO.
+[MIT](LICENSE).

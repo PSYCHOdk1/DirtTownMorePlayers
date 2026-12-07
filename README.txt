@@ -45,6 +45,16 @@ through small updates. If an update changes things too much, it says
 "Dirt Town was updated" and leaves the game alone.
 
 
+CREDITS
+The original Dirt Town More Players mod (v1.x) was made and uploaded by
+PSYCHO. Version 2.0 is based on it.
+
+Version 2.0 was made with the help of AI (Claude, by Anthropic), used to
+analyse the original mod and the game update, write the updated code, and set
+up the build and release. It was checked against the December 2026 game build
+before release.
+
+
 COMMAND LINE (optional)
   DirtTownMorePlayers.exe --status            show what the running game allows
   DirtTownMorePlayers.exe --apply 8           set the limit once, then exit
