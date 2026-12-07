@@ -8,6 +8,12 @@ Host Dirt Town with up to **8 players** instead of 4.
 
 > **Unofficial.** This is a fan-made mod, not made by or affiliated with the Dirt Town developers.
 
+## Why this version?
+
+The original mod was shared as an exe only. A program that changes another program's memory can understandably look suspicious when you can't see what's inside it.
+
+**The main purpose of this version is to make the mod less suspicious by letting you see its source code.** Everything it does is in this repository, and every release is built from that code by GitHub, not uploaded by hand, so you don't have to take anyone's word for it. It also works with the December 2026 Dirt Town update, which broke the original.
+
 ## Download and use
 
 1. Download the zip from the [**Releases**](../../releases/latest) page and unzip it.

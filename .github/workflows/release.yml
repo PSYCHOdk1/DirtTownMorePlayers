@@ -61,6 +61,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $notes = @"
+          The purpose of this version is to make the mod less suspicious: the full source code is public, and this release was built from it by GitHub.
+
           Built by GitHub Actions from commit $env:GITHUB_SHA ([workflow run]($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID)).
 
           Download the zip, unzip it and run ``DirtTownMorePlayers.exe``. See the README for what it does and how to check this download:

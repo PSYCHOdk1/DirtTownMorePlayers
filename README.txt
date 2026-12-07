@@ -10,6 +10,14 @@ Source code, and how to check this download was built from it:
 https://github.com/PSYCHOdk1/DirtTownMorePlayers
 
 
+WHY THIS VERSION?
+The original mod was shared as an exe only, and a program that changes
+another program's memory can look suspicious when you can't see inside it.
+The main purpose of this version is to make the mod less suspicious: the full
+source code is public, and every release is built from it by GitHub, so you
+can see exactly what it does. It also works with the December 2026 update.
+
+
 HOW TO USE
 1. Close the old DirtTownMorePlayers.exe if it's still open.
 2. Double-click DirtTownMorePlayers.exe. Nothing to install.
