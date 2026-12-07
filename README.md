@@ -8,6 +8,10 @@ Host Dirt Town with up to **8 players** instead of 4.
 
 > **Unofficial.** This is a fan-made mod, not made by or affiliated with the Dirt Town developers.
 
+<p align="center"><img src="docs/app.png" alt="The Dirt Town More Players window, connected to the game and set to 8 players" width="446"></p>
+
+**[Download the latest version](../../releases/latest)**
+
 ## Why this version?
 
 The original mod was shared as an exe only. A program that changes another program's memory can understandably look suspicious when you can't see what's inside it.
