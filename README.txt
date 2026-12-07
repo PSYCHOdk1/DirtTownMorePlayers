@@ -1,5 +1,5 @@
-DIRT TOWN MORE PLAYERS v2.0 - created by PSYCHO
-================================================
+DIRT TOWN MORE PLAYERS v2.0.1 - by PSYCHOdk1, based on the original by PSYCHO
+===========================================================================
 
 Lets you host Dirt Town with up to 8 players instead of 4.
 Unofficial: not made by or affiliated with the Dirt Town developers.
@@ -47,7 +47,9 @@ through small updates. If an update changes things too much, it says
 
 CREDITS
 The original Dirt Town More Players mod (v1.x) was made and uploaded by
-PSYCHO. Version 2.0 is based on it.
+PSYCHO. Version 2.0 is based on it, and all credit for the original idea
+goes to them. Version 2.0 is made and maintained by PSYCHOdk1, a different
+person despite the similar name.
 
 Version 2.0 was made with the help of AI (Claude, by Anthropic), used to
 analyse the original mod and the game update, write the updated code, and set

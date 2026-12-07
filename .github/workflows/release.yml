@@ -71,7 +71,7 @@ jobs:
           $(Get-Content SHA256SUMS.txt -Raw)
           ``````
 
-          **Credits:** based on the original Dirt Town More Players mod by PSYCHO. Made with the help of AI (Claude, by Anthropic); see the README.
+          **Credits:** based on the original Dirt Town More Players mod by PSYCHO. This version is by PSYCHOdk1 (a different person). Made with the help of AI (Claude, by Anthropic); see the README.
           "@
           gh release create $env:GITHUB_REF_NAME $env:ZIP dist/DirtTownMorePlayers.exe SHA256SUMS.txt `
               --title "Dirt Town More Players $env:GITHUB_REF_NAME" --notes $notes

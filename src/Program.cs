@@ -9,11 +9,11 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Dirt Town More Players")]
 [assembly: AssemblyProduct("Dirt Town More Players")]
 [assembly: AssemblyDescription("Unofficial mod: lets you host Dirt Town with up to 8 players. Source: github.com/PSYCHOdk1/DirtTownMorePlayers")]
-[assembly: AssemblyCompany("PSYCHO")]
-[assembly: AssemblyCopyright("Copyright (c) 2026 PSYCHO. MIT License.")]
+[assembly: AssemblyCompany("PSYCHOdk1")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 PSYCHOdk1. MIT License. Based on the original mod by PSYCHO.")]
 [assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
-[assembly: AssemblyInformationalVersion("2.0.0")]
+[assembly: AssemblyFileVersion("2.0.1.0")]
+[assembly: AssemblyInformationalVersion("2.0.1")]
 
 namespace DirtTownMorePlayers
 {
@@ -57,12 +57,12 @@ namespace DirtTownMorePlayers
             ForeColor = Theme.Text;
             Font = new Font("Segoe UI", 9.5f);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(440, 400);
+            ClientSize = new Size(440, 430);
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             var title = new Label { Text = "Dirt Town More Players", Font = new Font("Segoe UI Semibold", 15f),
                                     ForeColor = Theme.Text, AutoSize = true, Location = new Point(20, 16) };
-            var by = new Label { Text = "created by PSYCHO  -  v2.0, unofficial", ForeColor = Theme.Muted,
+            var by = new Label { Text = "v2.0.1 by PSYCHOdk1  ·  original by PSYCHO  ·  unofficial", ForeColor = Theme.Muted,
                                  AutoSize = true, Location = new Point(22, 48) };
 
             var card = new Panel { BackColor = Theme.Panel, Location = new Point(20, 78), Size = new Size(400, 120) };
@@ -78,9 +78,9 @@ namespace DirtTownMorePlayers
             {
                 int n = GamePatch.Min + i;
                 var b = Btn(n == GamePatch.Normal ? "4 (normal)" : n.ToString());
-                b.Location = new Point(20 + i * 80, 238);
-                b.Size = new Size(n == GamePatch.Normal ? 90 : 70, 36);
-                if (n != GamePatch.Normal) b.Left += 10;
+                // "4 (normal)" is wider; the rest follow it with an 8 px gap, ending at x = 420.
+                b.Location = new Point(i == 0 ? 20 : 118 + (i - 1) * 76, 238);
+                b.Size = new Size(i == 0 ? 90 : 68, 36);
                 b.Click += (s, e) => Pick(n);
                 pickButtons[i] = b;
                 Controls.Add(b);
@@ -88,7 +88,7 @@ namespace DirtTownMorePlayers
 
             lastAction.AutoSize = false; lastAction.Location = new Point(20, 284); lastAction.Size = new Size(400, 22);
             lastAction.ForeColor = Theme.Muted;
-            hint.AutoSize = false; hint.Location = new Point(20, 310); hint.Size = new Size(400, 84); hint.ForeColor = Theme.Muted;
+            hint.AutoSize = false; hint.Location = new Point(20, 310); hint.Size = new Size(400, 110); hint.ForeColor = Theme.Muted;
             hint.Text = "Only the host needs this: friends join with the normal game. Keep this window open while you " +
                         "host (minimised is fine). It changes the running game, not its files, so Dirt Town is back to " +
                         "4 players whenever it starts without this app. 8 is the most the game's networking can keep track of.";

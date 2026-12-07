@@ -82,7 +82,8 @@ DirtTownMorePlayers.exe --scan dirttown.exe   check a game exe on disk without r
 
 ## Credits
 
-- **PSYCHO** made and uploaded the original Dirt Town More Players mod (v1.x). Version 2.0 is based on it: same idea, same three patch sites, same app.
+- **PSYCHO** made and uploaded the original Dirt Town More Players mod (v1.x). Version 2.0 is based on it: same idea, same three patch sites, same app. All credit for the original idea goes to them.
+- **PSYCHOdk1** (a different person, despite the similar name) made and maintains version 2.0 and this repository.
 - **Use of AI:** version 2.0 was made with the help of AI (Claude, by Anthropic). AI was used to analyse the original mod and the game update, write the updated search code, and set up the build and release workflow. The result was checked against the December 2026 game build before release, and every line is here for you to read.
 
 ## License
