@@ -1,0 +1,75 @@
+# Builds the mod on every push. For a version tag (v*), it also publishes a GitHub release
+# with the exe, a zip, SHA-256 checksums and a build attestation, so every download can be
+# traced back to the exact source commit. Release files are never uploaded by hand.
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write       # create the release
+      id-token: write       # sign the attestation
+      attestations: write   # store the attestation
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: pwsh
+        run: ./build.ps1
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { "dev-$($env:GITHUB_SHA.Substring(0,7))" }
+          $zip = "DirtTownMorePlayers-$version.zip"
+          Compress-Archive -Path dist/DirtTownMorePlayers.exe, dist/README.txt, dist/LICENSE.txt -DestinationPath $zip
+          $files = @('dist/DirtTownMorePlayers.exe', $zip)
+          $files | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_).Hash.ToLower(), (Split-Path $_ -Leaf) } |
+              Set-Content -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+          "ZIP=$zip" >> $env:GITHUB_ENV
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DirtTownMorePlayers
+          path: |
+            ${{ env.ZIP }}
+            SHA256SUMS.txt
+
+      - name: Attest build provenance
+        if: github.ref_type == 'tag'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/DirtTownMorePlayers.exe
+            ${{ env.ZIP }}
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @"
+          Built by GitHub Actions from commit $env:GITHUB_SHA ([workflow run]($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID)).
+
+          Download the zip, unzip it and run ``DirtTownMorePlayers.exe``. See the README for what it does and how to check this download:
+          ``gh attestation verify DirtTownMorePlayers.exe --repo $env:GITHUB_REPOSITORY``
+
+          SHA-256:
+          ``````
+          $(Get-Content SHA256SUMS.txt -Raw)
+          ``````
+          "@
+          gh release create $env:GITHUB_REF_NAME $env:ZIP dist/DirtTownMorePlayers.exe SHA256SUMS.txt `
+              --title "Dirt Town More Players $env:GITHUB_REF_NAME" --notes $notes

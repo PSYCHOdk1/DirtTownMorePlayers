@@ -1,0 +1,5 @@
+# Build output: releases are built by GitHub Actions, never committed.
+dist/
+*.exe
+*.zip
+*.pdb
