@@ -1,4 +1,4 @@
-DIRT TOWN MORE PLAYERS v2.0.1 - by PSYCHOdk1, based on the original by PSYCHO
+DIRT TOWN MORE PLAYERS v2.1.0 - by PSYCHOdk1, based on the original by PSYCHO
 ===========================================================================
 
 Lets you host Dirt Town with up to 8 players instead of 4.
@@ -42,8 +42,12 @@ file or build it yourself from the source code.
 WHAT IT DOES
 While it's open, it changes three numbers in the running dirttown.exe (the
 player limit, and the number shown in two "session is full" messages).
-It does not use the internet, change files, need administrator rights, or
-touch any other program.
+It does not change files, need administrator rights, or touch any other
+program.
+
+Its only internet use: when it opens, it asks GitHub which version of this
+mod is newest. If there's a newer one, a link to the download page appears.
+It never downloads or installs anything by itself.
 
 
 GAME UPDATES
@@ -69,3 +73,4 @@ COMMAND LINE (optional)
   DirtTownMorePlayers.exe --status            show what the running game allows
   DirtTownMorePlayers.exe --apply 8           set the limit once, then exit
   DirtTownMorePlayers.exe --scan dirttown.exe check a game exe without running it
+  DirtTownMorePlayers.exe --check-update      ask GitHub if a newer version is out

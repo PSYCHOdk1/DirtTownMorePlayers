@@ -52,7 +52,9 @@ Windows calls it uses, all in `kernel32.dll`:
 
 Anti-virus heuristics sometimes flag programs that write to another process's memory, because malware does it too. Here it's limited to three bytes in the game, and you can read every line that does it.
 
-It does **not** use the network, write files (except a one-line settings file in `%LOCALAPPDATA%\DirtTownMorePlayers`), ask for administrator rights, run at startup, or touch any process other than `dirttown.exe`.
+Its only network use: when the window opens, it asks GitHub's public API which version of this mod is newest ([`src/UpdateCheck.cs`](src/UpdateCheck.cs)). If there's a newer one, a link to the Releases page appears. It **never downloads, installs or runs anything** by itself: you update by downloading the new version yourself. Nothing about you or your PC is sent, apart from the normal web request.
+
+It does **not** write files (except a one-line settings file in `%LOCALAPPDATA%\DirtTownMorePlayers`), ask for administrator rights, run at startup, or touch any process other than `dirttown.exe`.
 
 ## Checking the download
 
@@ -84,6 +86,7 @@ The output is `dist/DirtTownMorePlayers.exe`.
 DirtTownMorePlayers.exe --status              what the running game allows
 DirtTownMorePlayers.exe --apply 8             set the limit once, then exit
 DirtTownMorePlayers.exe --scan dirttown.exe   check a game exe on disk without running it
+DirtTownMorePlayers.exe --check-update        ask GitHub whether a newer version is out
 ```
 
 ## Limits

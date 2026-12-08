@@ -19,7 +19,7 @@ $refs = 'mscorlib', 'System', 'System.Core', 'System.Drawing', 'System.Windows.F
 New-Item -ItemType Directory -Force "$root\dist" | Out-Null
 & dotnet $csc -nologo -noconfig -nostdlib -target:winexe -platform:x64 -optimize+ -langversion:7.3 `
     -deterministic+ "-pathmap:$root=." -win32manifest:"$root\src\app.manifest" `
-    $refs -out:"$root\dist\DirtTownMorePlayers.exe" "$root\src\GamePatch.cs" "$root\src\Program.cs"
+    $refs -out:"$root\dist\DirtTownMorePlayers.exe" (Get-ChildItem "$root\src\*.cs" | Sort-Object Name | ForEach-Object FullName)
 if ($LASTEXITCODE -ne 0) { throw "build failed" }
 
 Copy-Item "$root\README.txt" "$root\dist\README.txt"

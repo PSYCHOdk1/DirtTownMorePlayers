@@ -12,8 +12,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("PSYCHOdk1")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 PSYCHOdk1. MIT License. Based on the original mod by PSYCHO.")]
 [assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.1.0")]
-[assembly: AssemblyInformationalVersion("2.0.1")]
+[assembly: AssemblyFileVersion("2.1.0.0")]
+[assembly: AssemblyInformationalVersion("2.1.0")]
 
 namespace DirtTownMorePlayers
 {
@@ -31,6 +31,7 @@ namespace DirtTownMorePlayers
         readonly System.Windows.Forms.Timer tick = new System.Windows.Forms.Timer();
         readonly Panel dot = new Panel();
         readonly Label status = new Label(), big = new Label(), sub = new Label(), lastAction = new Label(), hint = new Label();
+        readonly LinkLabel update = new LinkLabel();
         readonly Button[] pickButtons = new Button[GamePatch.Max - GamePatch.Min + 1];
         int wanted = 8;
         int lastFailedPid;
@@ -57,12 +58,13 @@ namespace DirtTownMorePlayers
             ForeColor = Theme.Text;
             Font = new Font("Segoe UI", 9.5f);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(440, 430);
+            ClientSize = new Size(440, 430);   // grows when the update link is shown
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             var title = new Label { Text = "Dirt Town More Players", Font = new Font("Segoe UI Semibold", 15f),
                                     ForeColor = Theme.Text, AutoSize = true, Location = new Point(20, 16) };
-            var by = new Label { Text = "v2.0.1 by PSYCHOdk1  ·  original by PSYCHO  ·  unofficial", ForeColor = Theme.Muted,
+            var by = new Label { Text = "v" + UpdateCheck.Show(UpdateCheck.Current) + " by PSYCHOdk1  ·  original by PSYCHO  ·  unofficial",
+                                 ForeColor = Theme.Muted,
                                  AutoSize = true, Location = new Point(22, 48) };
 
             var card = new Panel { BackColor = Theme.Panel, Location = new Point(20, 78), Size = new Size(400, 120) };
@@ -93,13 +95,44 @@ namespace DirtTownMorePlayers
                         "host (minimised is fine). It changes the running game, not its files, so Dirt Town is back to " +
                         "4 players whenever it starts without this app. 8 is the most the game's networking can keep track of.";
 
-            Controls.AddRange(new Control[] { title, by, card, pickLabel, lastAction, hint });
+            // Shown only when GitHub has a newer version. Opens the Releases page in the browser;
+            // the app never downloads or installs anything itself.
+            update.AutoSize = false; update.Location = new Point(20, 426); update.Size = new Size(400, 22);
+            update.LinkColor = Theme.Accent; update.ActiveLinkColor = Theme.Text; update.VisitedLinkColor = Theme.Accent;
+            update.Visible = false;
+            update.LinkClicked += (s, e) =>
+            {
+                try { System.Diagnostics.Process.Start(UpdateCheck.ReleasesPage); } catch { }
+            };
+
+            Controls.AddRange(new Control[] { title, by, card, pickLabel, lastAction, hint, update });
 
             ShowPick();
             tick.Interval = 1000;
             tick.Tick += (s, e) => Poll(true);
-            Shown += (s, e) => { Poll(true); tick.Start(); };
+            Shown += (s, e) => { Poll(true); tick.Start(); CheckForUpdate(); };
             FormClosed += (s, e) => { tick.Stop(); game.Dispose(); };
+        }
+
+        void CheckForUpdate()
+        {
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                string error;
+                var latest = UpdateCheck.Latest(out error);
+                if (latest == null || latest <= UpdateCheck.Current) return;   // offline or up to date: say nothing
+                try
+                {
+                    BeginInvoke((Action)(() =>
+                    {
+                        update.Text = "Version " + UpdateCheck.Show(latest) + " is out: open the download page";
+                        // Grow by the link and its gap, measured after DPI scaling.
+                        ClientSize = new Size(ClientSize.Width, ClientSize.Height + update.Bottom - hint.Bottom);
+                        update.Visible = true;
+                    }));
+                }
+                catch (InvalidOperationException) { }   // window already closed
+            });
         }
 
         Button Btn(string text)
@@ -252,8 +285,17 @@ namespace DirtTownMorePlayers
                         Console.WriteLine("  [" + g.Describe() + "]");
                         return r.Item1 ? 0 : 1;
                     }
+                case "--check-update":
+                {
+                    string error;
+                    var latest = UpdateCheck.Latest(out error);
+                    if (latest == null) { Console.WriteLine("couldn't check: " + error); return 2; }
+                    Console.WriteLine("this is {0}, newest on GitHub is {1}{2}", UpdateCheck.Show(UpdateCheck.Current),
+                        UpdateCheck.Show(latest), latest > UpdateCheck.Current ? ": download it from " + UpdateCheck.ReleasesPage : " (up to date)");
+                    return 0;
+                }
             }
-            Console.WriteLine("usage: DirtTownMorePlayers.exe [--status | --apply N | --scan dirttown.exe]");
+            Console.WriteLine("usage: DirtTownMorePlayers.exe [--status | --apply N | --scan dirttown.exe | --check-update]");
             return 1;
         }
     }

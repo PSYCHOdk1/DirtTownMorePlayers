@@ -147,17 +147,14 @@ namespace DirtTownMorePlayers
             }
             if (log < 0) return null;
 
-            // 3. text site, just after it: C7 4x 08 FF FF FF FF | BA xx 00 00 00
-            int msg = -1;
-            for (int j = log + 12; j < log + 96 && j + 12 <= text.Length; j++)
-            {
-                if (text[j] != 0xC7 || (text[j + 1] & 0xF8) != 0x40 || text[j + 2] != 0x08) continue;
-                if (text[j + 3] != 0xFF || text[j + 4] != 0xFF || text[j + 5] != 0xFF || text[j + 6] != 0xFF) continue;
-                if (text[j + 7] != 0xBA || text[j + 9] != 0 || text[j + 10] != 0 || text[j + 11] != 0) continue;
-                if (msg >= 0) return null;
-                msg = j;
-            }
-            if (msg < 0) return null;
+            // 3. text site, just after it: C7 4x 08 FF FF FF FF | ... | BA xx 00 00 00
+            //    Up to the December 7 2026 build the mov edx comes right after the C7.
+            //    The December 8 staging build puts other code between them, so allow a
+            //    small gap, but then the number must equal the log site's (so it's the same count).
+            int msg, movEdx;
+            var found = FindText(text, log, 0, -1, out msg, out movEdx);
+            if (found == null) found = FindText(text, log, 16, text[log + 1], out msg, out movEdx);
+            if (found != true) return null;   // none, or more than one: don't guess
 
             // 4. cap site: the only jg (0F 8F rel32) into the log site, right after cmp reg, imm8
             int jg = -1;
@@ -176,8 +173,31 @@ namespace DirtTownMorePlayers
             {
                 MakeSite("cap",  textSec.Rva, text, cmp, jg + 6 - cmp, jg - 1 - cmp, -1),
                 MakeSite("log",  textSec.Rva, text, log, 12, 1, 0),
-                MakeSite("text", textSec.Rva, text, msg, 12, 8, 0),
+                MakeSite("text", textSec.Rva, text, msg, movEdx + 5 - msg, movEdx + 1 - msg, 0),
             };
+        }
+
+        /// Looks for C7 4x 08 FF FF FF FF (mov dword [reg+8], -1) within 96 bytes after the log site,
+        /// followed within maxGap bytes by BA xx 00 00 00 (mov edx, xx).
+        /// mustEqual: the value xx must have, or -1 for any.
+        /// Returns true (exactly one: msg = the C7, movEdx = the BA), false (more than one), or null (none).
+        static bool? FindText(byte[] text, int log, int maxGap, int mustEqual, out int msg, out int movEdx)
+        {
+            msg = -1; movEdx = -1;
+            for (int j = log + 12; j < log + 96 && j + 12 <= text.Length; j++)
+            {
+                if (text[j] != 0xC7 || (text[j + 1] & 0xF8) != 0x40 || text[j + 2] != 0x08) continue;
+                if (text[j + 3] != 0xFF || text[j + 4] != 0xFF || text[j + 5] != 0xFF || text[j + 6] != 0xFF) continue;
+                for (int k = j + 7; k <= j + 7 + maxGap && k + 5 <= text.Length; k++)
+                {
+                    if (text[k] != 0xBA || text[k + 2] != 0 || text[k + 3] != 0 || text[k + 4] != 0) continue;
+                    if (mustEqual >= 0 && text[k + 1] != mustEqual) continue;
+                    if (msg >= 0) return false;
+                    msg = j; movEdx = k;
+                    break;
+                }
+            }
+            return msg >= 0 ? (bool?)true : null;
         }
 
         static Site MakeSite(string name, long secRva, byte[] sec, int at, int len, int valueAt, int bias)
